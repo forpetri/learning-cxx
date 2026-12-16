@@ -1,4 +1,4 @@
-﻿#include "test.h"
+#include "test.h"
 #include <atomic>
 #include <chrono>
 #include <cstring>
@@ -53,6 +53,10 @@ int main(int argc, char **argv) {
         std::cout << std::accumulate(log.result.begin(), log.result.end(), 0, std::plus{}) << '/' << MAX_EXERCISE + 1 << std::endl;
         return EXIT_SUCCESS;
     }
+#ifdef __CMAKE__
+    std::cerr << "Usage: " << argv[0] << " [--simple]" << std::endl;
+#else
     std::cerr << "Usage: xmake run summary [--simple]" << std::endl;
+#endif
     return EXIT_FAILURE;
 }

@@ -1,9 +1,13 @@
-﻿#include "test.h"
+#include "test.h"
 #include <iostream>
 
 int main(int argc, char **argv) {
     if (argc != 2) {
+#ifdef __CMAKE__
+        std::cerr << "Usage: " << argv[0] << " <exercise number>" << std::endl;
+#else
         std::cerr << "Usage: xmake run learn <exercice number>" << std::endl;
+#endif
         return EXIT_FAILURE;
     }
     int num;

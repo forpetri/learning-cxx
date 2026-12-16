@@ -1,4 +1,4 @@
-﻿# Learning C++
+# Learning C++
 
 > **NOTICE** 推荐阅读 [C++ 参考手册](https://zh.cppreference.com/w/cpp) 学习 C/C++ 语法和 STL 库。
 
@@ -59,6 +59,57 @@
    ```
 
    总结所有练习通过情况。
+
+## 使用 CMake
+
+如果环境已安装 CMake（未安装 xmake），可以在项目根目录下执行以下命令进行构建和学习：
+
+1. 配置与编译学习系统
+
+   ```shell
+   cmake -B build
+   cmake --build build
+   ```
+
+   如需使用 Ninja 生成器（更快）：
+
+   ```shell
+   cmake -B build -G Ninja
+   cmake --build build
+   ```
+
+2. 运行单个练习（替代 `xmake run learn <题号>`）
+
+   ```shell
+   ./build/learn <题号>
+   ```
+
+   例如运行第 0 题（会自动按需编译 `exercise00` 并执行）：
+
+   ```shell
+   ./build/learn 0
+   ```
+
+3. 汇总全部练习进度（替代 `xmake run summary`）
+
+   顺序运行全部 34 题并输出每题详情与汇总：
+
+   ```shell
+   ./build/summary
+   ```
+
+   静默汇总模式（仅统计通过数量）：
+
+   ```shell
+   ./build/summary --simple
+   ```
+
+4. 单独编译或运行某一道练习
+
+   ```shell
+   cmake --build build --target exercise00
+   ./build/exercises/exercise00
+   ```
 
 ## 其他学习资源
 
